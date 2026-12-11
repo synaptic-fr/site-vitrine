@@ -35,21 +35,21 @@ export default function Mentions() {
           </section>
           <section id="hebergement" className={seo.blk}>
             <h2>Hébergement</h2>
-            <p>Hébergeur du site vitrine : <Ph>[NOM ET ADRESSE DE L'HÉBERGEUR]</Ph>.</p>
+            <p>Hébergeur du site vitrine : <Ph>[NOM ET ADRESSE DE L&apos;HÉBERGEUR]</Ph>.</p>
           </section>
           <section id="confidentialite" className={seo.blk}>
-            <h2>Données de la liste d'attente</h2>
-            <p>Nous ne collectons que votre adresse e-mail professionnelle, avec votre accord explicite. Elle sert uniquement à vous écrire au sujet de l'ouverture de Synaptic.</p>
-            <p>Elle n'est ni vendue ni partagée. Durée de conservation : <Ph>[À COMPLÉTER]</Ph>. Prestataire d'envoi : <Ph>[À COMPLÉTER]</Ph>.</p>
+            <h2>Données de la liste d&apos;attente</h2>
+            <p>Nous ne collectons que votre adresse e-mail professionnelle, avec votre accord explicite. Elle sert uniquement à vous écrire au sujet de l&apos;ouverture de Synaptic.</p>
+            <p>Elle n&apos;est ni vendue ni partagée. Durée de conservation : <Ph>[À COMPLÉTER]</Ph>. Prestataire d&apos;envoi : <Ph>[À COMPLÉTER]</Ph>.</p>
           </section>
           <section id="droits" className={seo.blk}>
             <h2>Vos droits</h2>
             <p>Vous pouvez à tout moment consulter, corriger ou supprimer votre adresse. Chaque e-mail contient un lien de désinscription. Pour toute demande : <Ph>[ADRESSE DE CONTACT]</Ph>.</p>
           </section>
           <section id="application" className={`${seo.blk} ${s.last}`}>
-            <h2>L'application et vos documents</h2>
-            <p>L'application Synaptic s'installe sur vos postes. Vos fichiers, leur index et le graphe y restent. Votre clé API est rangée dans le trousseau du système.</p>
-            <p>Lors d'une demande, seuls les extraits utiles sont envoyés au fournisseur IA que vous avez choisi, avec votre clé. Ses propres conditions s'appliquent à ces extraits.</p>
+            <h2>L&apos;application et vos documents</h2>
+            <p>L&apos;application Synaptic s&apos;installe sur vos postes. Vos fichiers, leur index et le graphe y restent. Votre clé API est rangée dans le trousseau du système.</p>
+            <p>Lors d&apos;une demande, seuls les extraits utiles sont envoyés au fournisseur IA que vous avez choisi, avec votre clé. Ses propres conditions s&apos;appliquent à ces extraits.</p>
           </section>
         </div>
       </div>

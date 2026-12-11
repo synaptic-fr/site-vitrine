@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -52,8 +53,8 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
         </section>
 
         <div className={s.links}>
-          <a className="btn" href="/#secteurs">Voir les agents par secteur</a>
-          <a className="nl ul" href="/#gouvernance" style={{ padding: "12px 0" }}>Relire la gouvernance des documents</a>
+          <Link className="btn" href="/#secteurs">Voir les agents par secteur</Link>
+          <Link className="nl ul" href="/#gouvernance" style={{ padding: "12px 0" }}>Relire la gouvernance des documents</Link>
         </div>
       </div>
     </main>
