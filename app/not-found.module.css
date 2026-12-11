@@ -1,0 +1,17 @@
+.main{max-width:1312px;margin:0 auto;padding:64px 64px 104px}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.code{margin:0 0 14px;font-family:var(--font-mono);font-size:14px;color:var(--gris)}
+.h1{margin:0 0 18px;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.04em}
+.lead{margin:0 0 40px;font-size:18px;line-height:1.6;color:var(--gris);max-width:30em}
+.list{max-width:460px;border-bottom:1px solid var(--filet);margin-bottom:36px}
+.go{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:0 2px;border-top:1px solid var(--filet);text-decoration:none;color:var(--ink);font-size:17px;font-weight:500}
+.go:hover{color:#AE5233}
+.art{position:relative;max-width:520px;width:100%;justify-self:center}
+.art svg{width:100%;height:auto;overflow:visible}
+.axo{position:absolute;right:8px;bottom:-6px;width:120px;height:auto;pointer-events:none}
+.rule{position:absolute;left:12%;right:0;bottom:-6px;height:1px;background:var(--filet)}
+@media (max-width:860px){
+  .main{padding:32px 20px 72px}
+  .two{grid-template-columns:1fr;gap:32px}
+  .h1{font-size:40px}
+}
