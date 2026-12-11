@@ -1,0 +1,15 @@
+.footer{background:#F0EEEA;color:#57514C;border-top:1px solid #E2E0DD;font-size:14px;position:relative;overflow:hidden}
+.foot{position:relative;max-width:1312px;margin:0 auto;padding:72px 64px 32px;box-sizing:border-box}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:40px 72px;align-items:flex-start;padding-bottom:40px}
+.brand{max-width:380px;flex:1 1 300px}
+.brand p{margin:12px 0 24px;font-size:16px;line-height:1.55}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#1C1917;min-height:44px}
+.cols{display:flex;flex-wrap:wrap;gap:32px 64px;padding-top:6px}
+.col{min-width:150px}
+.col p,.res p{margin:0 0 10px;font-size:13px;font-weight:500;color:#1C1917}
+.res p{margin-bottom:4px}
+.col ul,.res ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.res{position:relative;max-width:760px;padding-bottom:28px}
+.res ul{flex-direction:row;flex-wrap:wrap;gap:0 28px}
+.legal{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid #E2E0DD;font-size:13px}
+@media (max-width:860px){.foot{padding:24px 20px 32px}}
