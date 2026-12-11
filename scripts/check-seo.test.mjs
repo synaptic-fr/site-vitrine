@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkHtml } from "./check-seo.mjs";
+import { checkHtml, isAllowedNoindex } from "./check-seo.mjs";
 
 const page = (body, head = "") =>
   `<html><head><link rel="canonical" href="https://x.fr/"><meta name="description" content="d">${head}</head><body>${body}</body></html>`;
@@ -19,7 +19,15 @@ describe("checkHtml", () => {
     const ld = '<script type="application/ld+json">{oups</script>';
     expect(checkHtml(page("<h1>A</h1>", ld)).join()).toMatch(/ld\+json/);
   });
+  it("refuse une page sans JSON-LD", () => {
+    expect(checkHtml(page("<h1>A</h1>")).join()).toMatch(/JSON-LD absent/);
+  });
+  it("n'autorise noindex que pour merci", () => {
+    expect(isAllowedNoindex("merci.html")).toBe(true);
+    expect(isAllowedNoindex("(seo)/ia-locale.html")).toBe(false);
+    expect(isAllowedNoindex("mentions-legales.html")).toBe(false);
+  });
   it("refuse canonical et description manquants", () => {
-    expect(checkHtml("<html><body><h1>A</h1></body></html>")).toHaveLength(2);
+    expect(checkHtml("<html><body><h1>A</h1></body></html>")).toHaveLength(3);
   });
 });
