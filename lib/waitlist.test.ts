@@ -9,24 +9,24 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("validate", () => {
   it("refuse une adresse invalide", () => {
-    expect(validate({ email: "abc", website: "" })).toEqual({
+    expect(validate({ email: "abc", ne_pas_remplir: "" })).toEqual({
       ok: false,
       field: "email",
       message: "Cette adresse semble incomplète. Exemple : prenom.nom@entreprise.fr",
     });
   });
   it("refuse une adresse vide", () => {
-    expect(validate({ email: "  ", website: "" })).toEqual({
+    expect(validate({ email: "  ", ne_pas_remplir: "" })).toEqual({
       ok: false,
       field: "email",
       message: "Indiquez votre e-mail professionnel.",
     });
   });
   it("normalise trim et minuscules", () => {
-    expect(validate({ email: "  Jean@Ex.FR ", website: "" })).toEqual({ ok: true, email: "jean@ex.fr" });
+    expect(validate({ email: "  Jean@Ex.FR ", ne_pas_remplir: "" })).toEqual({ ok: true, email: "jean@ex.fr" });
   });
   it("piège rempli : succès silencieux à ignorer", () => {
-    expect(validate({ email: "a@b.fr", website: "http://spam" })).toEqual({ ok: true, skip: true });
+    expect(validate({ email: "a@b.fr", ne_pas_remplir: "http://spam" })).toEqual({ ok: true, skip: true });
   });
 });
 
@@ -35,6 +35,21 @@ describe("subscribe", () => {
     const f = vi.fn();
     expect(await subscribe("a@b.fr", {} as NodeJS.ProcessEnv, f)).toEqual({ ok: true, demo: true });
     expect(f).not.toHaveBeenCalled();
+  });
+  it("sans clé : avertit sans l'adresse", async () => {
+    const w = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await subscribe("secret@ex.fr", {} as NodeJS.ProcessEnv, vi.fn());
+    expect(w).toHaveBeenCalledWith("waitlist: BREVO_API_KEY absente, mode démo");
+  });
+  it("timeout : message d'échec, signal transmis", async () => {
+    const f = vi.fn((_u: string, init?: RequestInit) => {
+      expect(init?.signal).toBeInstanceOf(AbortSignal);
+      return Promise.reject(new DOMException("timeout", "TimeoutError"));
+    });
+    expect(await subscribe("a@b.fr", env, f as unknown as typeof fetch)).toEqual({
+      ok: false,
+      message: "L'inscription n'a pas abouti. Réessayez dans un instant.",
+    });
   });
   it("envoie le bon POST", async () => {
     const f = vi.fn(() => res(201));

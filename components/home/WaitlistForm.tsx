@@ -46,12 +46,12 @@ export function WaitlistForm({ inputId, hero = false }: { inputId: string; hero?
           value={email} onChange={e => onChange(e.target.value)}
           onFocus={hero ? () => { if (!shown) setAxo("ecoute"); } : undefined}
           onBlur={hero ? onBlur : undefined}
-          aria-invalid={!!shown} aria-describedby={errId}
+          aria-invalid={!!shown} aria-describedby={shown ? errId : undefined}
         />
         <button className="btn" type="submit" disabled={pending}>{pending ? "Envoi…" : "Rejoindre la liste"}</button>
       </div>
       {/* piège anti-robot : invisible pour les humains */}
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={s.hp} defaultValue="" />
+      <input name="ne_pas_remplir" tabIndex={-1} autoComplete="off" aria-hidden="true" className={s.hp} defaultValue="" />
       {shown && <div id={errId} role="alert" className={s.err}>{shown}</div>}
       {hero && <p className={s.note}>Application de bureau pour Windows et macOS. Elle lit vos PDF, vos Docx et vos notes Markdown.</p>}
     </form>

@@ -12,6 +12,7 @@ export const metadata: Metadata = pageMetadata({
     "Votre inscription à la liste d'attente de Synaptic est enregistrée. Voici ce qui va se passer, sans surprise : confirmation, ouverture, désinscription.",
   path: "/merci",
   noindex: true,
+  sharedImage: true,
 });
 
 const STEPS = [

@@ -9,7 +9,7 @@ const NAV = [
   ["/#secteurs", "Par secteur"],
 ] as const;
 
-// Barre collante : le hero (tâche 5) remonte dessous via margin-top:-73px.
+// Barre collante : le hero remonte dessous via margin-top:-73px.
 export function Header() {
   return (
     <div className={s.top}>

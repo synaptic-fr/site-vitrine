@@ -6,7 +6,7 @@ import { subscribe, validate, type WaitlistResult } from "@/lib/waitlist";
 export async function joinWaitlist(_prev: WaitlistResult | null, form: FormData): Promise<WaitlistResult> {
   const v = validate({
     email: String(form.get("email") ?? ""),
-    website: String(form.get("website") ?? ""),
+    ne_pas_remplir: String(form.get("ne_pas_remplir") ?? ""),
   });
   if (!v.ok) return v;
   if ("email" in v) {

@@ -8,6 +8,8 @@ export function pageMetadata(p: {
   description: string;
   path: string;
   noindex?: boolean;
+  // Pages sans opengraph-image propre : un openGraph explicite écrase celle de la racine.
+  sharedImage?: boolean;
 }): Metadata {
   const url = siteUrl() + p.path;
   return {
@@ -21,8 +23,14 @@ export function pageMetadata(p: {
       title: p.title,
       description: p.description,
       url,
+      ...(p.sharedImage && { images: ["/opengraph-image"] }),
     },
-    twitter: { card: "summary_large_image", title: p.title, description: p.description },
+    twitter: {
+      card: "summary_large_image",
+      title: p.title,
+      description: p.description,
+      ...(p.sharedImage && { images: ["/opengraph-image"] }),
+    },
     robots: p.noindex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -61,7 +69,8 @@ export const softwareLd = () => ({
 export const faqLd = (faq: Faq[]) => ({
   ...ctx,
   "@type": "FAQPage",
-  mainEntity: faq.map(({ q, a }) => ({
+  // Les réponses encore en « [À … » ne partent pas dans les données structurées.
+  mainEntity: faq.filter(({ q, a }) => !q.includes("[À ") && !a.includes("[À ")).map(({ q, a }) => ({
     "@type": "Question",
     name: q,
     acceptedAnswer: { "@type": "Answer", text: a },

@@ -10,9 +10,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validate(input: {
   email: string;
-  website: string;
+  ne_pas_remplir: string;
 }): { ok: true; email: string } | { ok: true; skip: true } | { ok: false; field: "email"; message: string } {
-  if (input.website) return { ok: true, skip: true }; // piège anti-robot
+  if (input.ne_pas_remplir) return { ok: true, skip: true }; // piège anti-robot
   const email = input.email.trim().toLowerCase();
   if (!email) return { ok: false, field: "email", message: "Indiquez votre e-mail professionnel." };
   if (!EMAIL_RE.test(email))
@@ -25,10 +25,14 @@ export async function subscribe(
   env: NodeJS.ProcessEnv,
   fetchImpl: typeof fetch = fetch,
 ): Promise<WaitlistResult> {
-  if (!env.BREVO_API_KEY) return { ok: true, demo: true };
+  if (!env.BREVO_API_KEY) {
+    console.warn("waitlist: BREVO_API_KEY absente, mode démo"); // sans adresse
+    return { ok: true, demo: true };
+  }
   try {
     const r = await fetchImpl("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
       method: "POST",
+      signal: AbortSignal.timeout(10_000),
       headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
         email,

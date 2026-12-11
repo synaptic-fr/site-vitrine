@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Éditeur, hébergement, données de la liste d'attente, vos droits et fonctionnement de l'application : mentions légales et confidentialité de Synaptic.",
   path: "/mentions-legales",
+  sharedImage: true,
 });
 
 const TOC = [

@@ -18,9 +18,8 @@ export function CopyLink({ url }: { url: string }) {
     <div className={s.row}>
       <label htmlFor="partage" className={s.sr}>Lien de Synaptic</label>
       <input id="partage" className={s.input} readOnly value={url} />
-      <button type="button" className="btn" onClick={copy} aria-live="polite">
-        {copied ? "Lien copié" : "Copier le lien"}
-      </button>
+      <button type="button" className="btn" onClick={copy}>Copier le lien</button>
+      <span role="status" className={s.sr}>{copied ? "Lien copié" : ""}</span>
     </div>
   );
 }

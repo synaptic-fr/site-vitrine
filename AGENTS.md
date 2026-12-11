@@ -23,4 +23,6 @@
 
 ## Contenu SEO
 
-`content/seo/*.ts` (pages) et `lib/seo.ts` (métadonnées, bornes : title 30 à 60, description 120 à 160). À créer par les tâches suivantes.
+`content/seo/*.ts` (pages) et `lib/seo.ts` (métadonnées, JSON-LD). Les bornes sont testées dans `content/seo/seo.test.ts` : titre 30 à 60 caractères (suffixe compris), description 120 à 160.
+
+`pnpm check:seo` lit le HTML du build (`.next/server/app`) et vérifie : un seul `<h1>`, `alt` sur chaque image, lien canonique, meta description, JSON-LD présent et valide, `noindex` uniquement sur les pages de la liste blanche (`/merci`).

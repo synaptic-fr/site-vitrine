@@ -2,8 +2,11 @@ export const SITE = { name: "Synaptic", locale: "fr_FR" } as const;
 
 // Ne plante jamais au build : repli sur VERCEL_URL puis localhost.
 export function siteUrl(): string {
+  const { NEXT_PUBLIC_SITE_URL: site, VERCEL_PROJECT_PRODUCTION_URL: prod, VERCEL_URL: vercel } = process.env;
   const url =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+    site?.trim() ||
+    (prod?.trim() && `https://${prod.trim()}`) ||
+    (vercel?.trim() && `https://${vercel.trim()}`) ||
+    "http://localhost:3000";
   return url.replace(/\/+$/, "");
 }

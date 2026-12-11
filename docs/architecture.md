@@ -1,16 +1,17 @@
-# Architecture (état cible)
-
-Les routes ci-dessous sont l'état visé ; elles arrivent au fil des tâches.
+# Architecture
 
 | Route | Rôle |
 |---|---|
 | `/` | accueil |
-| `/merci` | confirmation d'inscription (`noindex`) |
-| `/[slug]` | pages SEO issues de `content/seo/*.ts` (`dynamicParams = false`, 404 sinon) |
-| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` |
+| `/[slug]` (`app/(seo)/[slug]`) | 5 pages SEO issues de `content/seo/*.ts` (`dynamicParams = false`, 404 sinon) |
+| `/mentions-legales` | mentions légales et confidentialité |
+| `/merci` | confirmation d'inscription (dynamique, `noindex`) |
+| 404 | `app/not-found.tsx` |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt` |
+| images OG | `app/opengraph-image.tsx` et `app/(seo)/[slug]/opengraph-image.tsx` |
 
 ## Serveur et client
 
 - Composants serveur par défaut (pages, métadonnées, contenu).
-- Composants client limités aux interactions (formulaire d'inscription, éléments animés).
-- L'envoi à Brevo passe par une route serveur ; la clé n'atteint jamais le navigateur.
+- Îlots client limités aux interactions : formulaire d'inscription (`components/home/WaitlistForm.tsx`), éléments animés de l'accueil, bouton de copie du lien (`app/merci/CopyLink.tsx`).
+- L'inscription passe par une Server Action (`app/actions.ts`), sans route serveur dédiée ; la clé Brevo n'atteint jamais le navigateur.
