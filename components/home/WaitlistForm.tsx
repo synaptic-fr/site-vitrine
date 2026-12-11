@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { joinWaitlist } from "@/app/actions";
 import type { WaitlistResult } from "@/lib/waitlist";
+import { nameFrom } from "@/lib/nameFrom";
+import { CONSENT } from "@/lib/consent";
 import { emailError } from "./emailError";
 import { setAxo } from "./axoBus";
 import s from "./WaitlistForm.module.css";
@@ -11,11 +14,15 @@ export function WaitlistForm({ inputId, hero = false }: { inputId: string; hero?
   const [state, action, pending] = useActionState<WaitlistResult | null, FormData>(joinWaitlist, null);
   const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [cErr, setCErr] = useState("");
   const [seen, setSeen] = useState<WaitlistResult | null>(null); // réponse serveur déjà effacée par la saisie
   const input = useRef<HTMLInputElement>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const errId = `${inputId}-err`;
-  const shown = err || (state && !state.ok && state !== seen ? state.message : "");
+  const errId = `${inputId}-err`, cId = `${inputId}-consent`, cErrId = `${cId}-err`;
+  const srv = state && !state.ok && state !== seen ? state : null;
+  const shown = err || (srv && srv.field !== "consent" ? srv.message : "");
+  const cShown = cErr || (srv && srv.field === "consent" ? srv.message : "");
 
   useEffect(() => { if (state && !state.ok) setAxo("hesite"); }, [state]);
   useEffect(() => () => clearTimeout(typing.current), []);
@@ -34,6 +41,9 @@ export function WaitlistForm({ inputId, hero = false }: { inputId: string; hero?
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     const msg = emailError(email);
     if (msg) { e.preventDefault(); setErr(msg); setAxo("hesite"); setTimeout(() => input.current?.focus(), 30); return; }
+    if (!consent) { e.preventDefault(); setCErr(CONSENT); setAxo("hesite"); document.getElementById(cId)?.focus(); return; }
+    // le prénom reste dans l'onglet (jamais dans l'URL) : /merci l'affiche dans le graphe
+    try { sessionStorage.setItem("syn-inscrit", nameFrom(email)); } catch {}
     setAxo("passe");
   };
 
@@ -53,6 +63,18 @@ export function WaitlistForm({ inputId, hero = false }: { inputId: string; hero?
       {/* piège anti-robot : invisible pour les humains */}
       <input name="ne_pas_remplir" tabIndex={-1} autoComplete="off" aria-hidden="true" className={s.hp} defaultValue="" />
       {shown && <div id={errId} role="alert" className={s.err}>{shown}</div>}
+      <label className={s.consent} htmlFor={cId}>
+        <input
+          id={cId} name="consent" type="checkbox" value="1" checked={consent}
+          onChange={e => { setConsent(e.target.checked); setCErr(""); setSeen(state); }}
+          aria-invalid={!!cShown} aria-describedby={cShown ? cErrId : undefined}
+        />
+        <span>
+          J&apos;accepte de recevoir les e-mails de Synaptic au sujet de l&apos;ouverture. Désinscription en un clic,
+          détails dans les <Link href="/mentions-legales" className="ul">mentions légales</Link>.
+        </span>
+      </label>
+      {cShown && <div id={cErrId} role="alert" className={s.err}>{cShown}</div>}
       {hero && <p className={s.note}>Application de bureau pour Windows et macOS. Elle lit vos PDF, vos Docx et vos notes Markdown.</p>}
     </form>
   );

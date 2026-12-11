@@ -1,12 +1,12 @@
 // Graphe du haut de page, porté de la maquette V12 (synGraph).
 // Disque de grappes en étoile, points pleins, liens fins, relais colorés des cinq agents.
-// Le nœud « visiteur » (addVisitor) n'est pas porté : l'inscription redirige vers /merci.
+// Le nœud « visiteur » (addVisitor) sert sur /merci : l'inscrit y apparaît, relié au graphe.
 
 type Opts = { seed: number; size: number; cx: number; cy: number; scale: number; labels: boolean; relays: boolean; interactive: boolean };
-type GNode = { x: number; y: number; c: number; title: string; hub?: boolean; hub2?: boolean; loose?: boolean; ph: number; lit: number; litC: string };
+type GNode = { x: number; y: number; c: number; title: string; hub?: boolean; hub2?: boolean; loose?: boolean; visitor?: boolean; born?: number; ph: number; lit: number; litC: string };
 type Relay = { path: number[]; color: string; t0: number; seg: number };
 
-export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { destroy: () => void } {
+export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { destroy: () => void; addVisitor: (title: string) => void } {
   const o: Opts = { seed: 7, size: 1, cx: 0.5, cy: 0.5, scale: 1, labels: true, relays: true, interactive: true, ...opts };
   let s = o.seed;
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -83,7 +83,8 @@ export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { des
   const size = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let t = 0, last = performance.now(), visible = true, raf = 0, hover = -1, px = -1e4, py = -1e4, mx = 0, my = 0, ax = 0, ay = 0;
-  const relays: Relay[] = []; let nextRelay = 500;
+  const relays: Relay[] = []; let nextRelay = 500, vR = 8;
+  const ease = (x: number) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const startRelay = (from: number, color: string) => {
     const path = [from]; let cur = from;
     for (let q = 0; q < 4; q++) { const nb = adjL[cur].filter(x => path.indexOf(x) < 0); if (!nb.length) break; cur = nb[Math.floor(rnd() * nb.length)]; path.push(cur); }
@@ -94,7 +95,7 @@ export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { des
     const a = t * 0.000018, ca = Math.cos(a), sa = Math.sin(a), rad = Math.min(W, H) * 0.47 * o.scale, cx = W * o.cx + ax * 14, cy = H * o.cy + ay * 10;
     P = N.map(n => { const wob = still ? 0 : 0.006, x = n.x + Math.sin(t * 0.0006 + n.ph) * wob, y = n.y + Math.cos(t * 0.0005 + n.ph) * wob; return { x: cx + (x * ca - y * sa) * rad, y: cy + (x * sa + y * ca) * rad }; });
   };
-  const radius = (i: number) => { const n = N[i]; return n.hub ? 4 + Math.sqrt(deg[i]) * 0.75 : n.hub2 ? 3.2 + Math.sqrt(deg[i]) * 0.4 : 1.9 + Math.min(1.6, deg[i] * 0.25); };
+  const radius = (i: number) => { const n = N[i]; return n.visitor ? vR : n.hub ? 4 + Math.sqrt(deg[i]) * 0.75 : n.hub2 ? 3.2 + Math.sqrt(deg[i]) * 0.4 : 1.9 + Math.min(1.6, deg[i] * 0.25); };
   const draw = () => {
     project(); ctx.clearRect(0, 0, W, H);
     const hl = hover >= 0 ? new Set([hover].concat(adjL[hover])) : null;
@@ -118,9 +119,17 @@ export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { des
       const n = N[i], p = P[i], r = radius(i) * Math.max(0.85, o.scale);
       const dd = (p.x - px) * (p.x - px) + (p.y - py) * (p.y - py); if (dd < bd) { bd = dd; best = i; }
       ctx.globalAlpha = hl && !hl.has(i) ? 0.35 : 1;
-      ctx.fillStyle = n.lit > 0.02 ? n.litC : FAM[n.c % FAM.length];
-      const rr = r + (n.lit > 0.02 ? n.lit * 1.6 : 0);
+      ctx.fillStyle = n.visitor ? TERRA : n.lit > 0.02 ? n.litC : FAM[n.c % FAM.length];
+      let rr = r + (n.lit > 0.02 ? n.lit * 1.6 : 0);
+      if (n.visitor) {
+        const age = still ? 9999 : t - (n.born ?? 0); rr = r * ease(Math.min(1, age / 650));
+        ctx.save(); ctx.strokeStyle = TERRA;
+        for (const d of [0, 380]) { const a2 = (age - d) / 1700; if (a2 > 0 && a2 < 1) { ctx.globalAlpha = 0.55 * (1 - a2); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, r + 4 + a2 * 46, 0, 7); ctx.stroke(); } }
+        if (age > 1400) { const h = (Math.sin((age - 1400) * 0.0026) + 1) / 2; ctx.globalAlpha = 0.14 + 0.1 * h; ctx.fillStyle = TERRA; ctx.beginPath(); ctx.arc(p.x, p.y, r + 5 + h * 3, 0, 7); ctx.fill(); }
+        ctx.restore(); ctx.fillStyle = TERRA;
+      }
       ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.1, rr), 0, 7); ctx.fill();
+      if (n.visitor) { ctx.lineWidth = 2; ctx.strokeStyle = "rgb(" + INK + ")"; ctx.stroke(); }
       if (n.lit > 0) n.lit = Math.max(0, n.lit - 0.012);
     }
     ctx.globalAlpha = 1;
@@ -129,8 +138,14 @@ export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { des
       const x = p.x + radius(i) + 6, y = p.y + 4; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.strokeText(text, x, y);
       ctx.fillStyle = strong ? "rgb(" + INK + ")" : "rgba(" + INK + ",.72)"; ctx.fillText(text, x, y);
     };
+    N.forEach((n, i) => {
+      if (!n.visitor) return; const p = P[i], age = still ? 9999 : t - (n.born ?? 0); if (age < 300) return;
+      ctx.save(); ctx.globalAlpha = Math.min(1, (age - 300) / 400); ctx.font = "600 15px " + FONT;
+      const tw = ctx.measureText(n.title).width, right = p.x + radius(i) + 9, x = right + tw > W * 0.9 ? p.x - radius(i) - 9 - tw : right, y = p.y + 5;
+      ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.strokeText(n.title, x, y); ctx.fillStyle = "rgb(" + INK + ")"; ctx.fillText(n.title, x, y); ctx.restore();
+    });
     if (o.labels) hubs.slice(0, 6).forEach(h => label(h, N[h].title, false));
-    if (o.interactive) { hover = best; if (hover >= 0 && !(o.labels && hubs.slice(0, 6).indexOf(hover) >= 0)) label(hover, N[hover].title, true); }
+    if (o.interactive) { hover = best; if (hover >= 0 && !N[hover].visitor && !(o.labels && hubs.slice(0, 6).indexOf(hover) >= 0)) label(hover, N[hover].title, true); }
   };
   const loop = (now: number) => {
     const dt = Math.max(0, Math.min(48, now - last)); last = now;
@@ -148,6 +163,12 @@ export function synGraph(cv: HTMLCanvasElement, opts: Partial<Opts> = {}): { des
   if (o.interactive) { cv.addEventListener("pointermove", move); cv.addEventListener("pointerleave", leave); }
   if (still) draw(); else raf = requestAnimationFrame(loop);
   return {
+    addVisitor: (title: string) => {
+      vR = Math.max(...hubs.map(h => radius(h))) + 3;
+      const i = add({ x: 0.12, y: -0.1, c: 0, visitor: true, title: title || "Vous", born: t }); adjL.push([]);
+      [hubs[0], hubs[2], hubs[3]].forEach(h => { E.push([i, h]); adjL[i].push(h); adjL[h].push(i); deg[i]++; });
+      if (!still) { startRelay(i, TERRA); setTimeout(() => startRelay(i, "#507A95"), 500); } else draw();
+    },
     destroy: () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); cv.removeEventListener("pointermove", move); cv.removeEventListener("pointerleave", leave); },
   };
 }
