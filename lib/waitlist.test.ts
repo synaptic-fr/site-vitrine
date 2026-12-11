@@ -9,24 +9,34 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("validate", () => {
   it("refuse une adresse invalide", () => {
-    expect(validate({ email: "abc", ne_pas_remplir: "" })).toEqual({
+    expect(validate({ email: "abc", ne_pas_remplir: "", consent: "1" })).toEqual({
       ok: false,
       field: "email",
       message: "Cette adresse semble incomplète. Exemple : prenom.nom@entreprise.fr",
     });
   });
   it("refuse une adresse vide", () => {
-    expect(validate({ email: "  ", ne_pas_remplir: "" })).toEqual({
+    expect(validate({ email: "  ", ne_pas_remplir: "", consent: "1" })).toEqual({
       ok: false,
       field: "email",
       message: "Indiquez votre e-mail professionnel.",
     });
   });
   it("normalise trim et minuscules", () => {
-    expect(validate({ email: "  Jean@Ex.FR ", ne_pas_remplir: "" })).toEqual({ ok: true, email: "jean@ex.fr" });
+    expect(validate({ email: "  Jean@Ex.FR ", ne_pas_remplir: "", consent: "1" })).toEqual({ ok: true, email: "jean@ex.fr" });
+  });
+  it("refuse sans consentement", () => {
+    expect(validate({ email: "jean@ex.fr", ne_pas_remplir: "", consent: "" })).toEqual({
+      ok: false,
+      field: "consent",
+      message: "Cochez la case pour rejoindre la liste.",
+    });
+  });
+  it("l'erreur d'adresse passe avant celle du consentement", () => {
+    expect(validate({ email: "", ne_pas_remplir: "", consent: "" })).toMatchObject({ field: "email" });
   });
   it("piège rempli : succès silencieux à ignorer", () => {
-    expect(validate({ email: "a@b.fr", ne_pas_remplir: "http://spam" })).toEqual({ ok: true, skip: true });
+    expect(validate({ email: "a@b.fr", ne_pas_remplir: "http://spam", consent: "" })).toEqual({ ok: true, skip: true });
   });
 });
 

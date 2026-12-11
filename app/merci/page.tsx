@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { CopyLink } from "./CopyLink";
+import { MerciGraph } from "./MerciGraph";
 import s from "./merci.module.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -29,6 +30,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
           <h1 className={s.h1}>{confirmed ? "Votre adresse est confirmée." : "C'est noté. Vous êtes sur la liste."}</h1>
         </div>
         <p className={s.intro}>Merci de votre intérêt pour Synaptic. Voici ce qui va se passer, sans surprise.</p>
+        <MerciGraph className={s.graph} />
 
         <div className={s.wrap}>
           <Image src="/axo/03-salue.png" alt="" aria-hidden="true" width={300} height={263} sizes="124px" className={s.axo} />

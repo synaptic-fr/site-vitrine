@@ -7,6 +7,7 @@ export async function joinWaitlist(_prev: WaitlistResult | null, form: FormData)
   const v = validate({
     email: String(form.get("email") ?? ""),
     ne_pas_remplir: String(form.get("ne_pas_remplir") ?? ""),
+    consent: String(form.get("consent") ?? ""),
   });
   if (!v.ok) return v;
   if ("email" in v) {
