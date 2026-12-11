@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     passWithNoTests: true,
     environment: "node",
-    include: ["**/*.test.{ts,tsx}"],
+    include: ["**/*.test.{ts,tsx,mjs}"],
     exclude: ["node_modules", ".next"],
   },
   resolve: { alias: { "@": new URL(".", import.meta.url).pathname } },
