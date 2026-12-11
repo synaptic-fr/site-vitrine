@@ -3,7 +3,7 @@ import { subscribe, validate } from "./waitlist";
 
 const env = { BREVO_API_KEY: "k", BREVO_LIST_ID: "7", BREVO_DOI_TEMPLATE_ID: "3" } as unknown as NodeJS.ProcessEnv;
 const res = (status: number, body: unknown = {}) =>
-  Promise.resolve(new Response(JSON.stringify(body), { status }));
+  Promise.resolve(new Response(status === 204 ? null : JSON.stringify(body), { status }));
 
 afterEach(() => vi.restoreAllMocks());
 
