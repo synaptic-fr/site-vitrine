@@ -59,7 +59,7 @@ export const iaSouveraine: SeoPage = {
     },
     {
       q: "Peut-on choisir un fournisseur européen ?",
-      a: "La première version fonctionne avec votre propre clé API. La liste des fournisseurs pris en charge sera publiée à l'ouverture : [À COMPLÉTER].",
+      a: "La première version fonctionne avec votre propre clé API. Le fournisseur par défaut est Anthropic (Claude). L'adresse de l'API est modifiable, ce qui permet de passer par un relais compatible, par exemple hébergé par votre entreprise.",
     },
     {
       q: "Et sans aucun envoi externe ?",

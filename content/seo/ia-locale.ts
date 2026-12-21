@@ -42,7 +42,7 @@ export const iaLocale: SeoPage = {
       id: "poste",
       h2: "Ce qu'il faut sur le poste",
       body: [
-        "Windows ou macOS. Configuration minimale : [À COMPLÉTER]. Pas de carte graphique dédiée dans la première version, puisque le modèle reste chez le fournisseur.",
+        "Windows ou macOS. Pas de carte graphique dédiée dans la première version, puisque le modèle reste chez le fournisseur.",
       ],
     },
   ],

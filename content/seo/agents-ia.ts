@@ -58,7 +58,7 @@ export const agentsIa: SeoPage = {
       q: "Peut-on adapter les rôles à notre métier ?",
       a: "Oui. Les consignes des agents sont réglées par secteur ; la page d'accueil en montre des exemples.",
     },
-    { q: "Les agents peuvent-ils modifier nos documents ?", a: "[À CONFIRMER AVEC L'ÉQUIPE]" },
+    { q: "Les agents peuvent-ils modifier nos documents ?", a: "Ils rédigent dans le dossier de la mission. Pour rejoindre le socle commun, une note passe par un dossier « à relire » et attend la validation d'une personne de l'équipe." },
     { q: "Quel modèle utilisent-ils ?", a: "Celui du fournisseur que vous choisissez, avec votre propre clé API." },
   ],
 };

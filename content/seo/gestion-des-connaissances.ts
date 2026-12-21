@@ -49,7 +49,7 @@ export const gestionDesConnaissances: SeoPage = {
       id: "limites",
       h2: "Ce qu'il reste à votre charge",
       body: [
-        "Un outil ne remplace pas l'habitude de documenter. Désignez ce qui mérite d'être noté, et par qui. Synaptic est en préparation pour Windows et macOS ; dans la première version, le modèle qui rédige est externe, avec votre clé API. Les droits d'accès par utilisateur sont [À CONFIRMER AVEC L'ÉQUIPE].",
+        "Un outil ne remplace pas l'habitude de documenter. Désignez ce qui mérite d'être noté, et par qui. Synaptic est en préparation pour Windows et macOS ; dans la première version, le modèle qui rédige est externe, avec votre clé API. La première version ne gère pas de droits d'accès par utilisateur : chaque note indique son propriétaire et qui l'a validée.",
       ],
     },
   ],
