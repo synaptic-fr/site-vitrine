@@ -6,7 +6,7 @@ export const baseDeConnaissances: SeoPage = {
   title: "Base de connaissances IA, faite de vos documents",
   description:
     "Base de connaissances IA : Synaptic relie vos PDF, Docx et notes Markdown dans un graphe, et des agents y répondent en citant leurs sources.",
-  h1: "Une base de connaissances qui se construit avec vos documents",
+  h1: "Une base de connaissances IA qui se construit avec vos documents",
   lead: "Synaptic transforme vos PDF, vos Docx et vos notes en une base de connaissances interrogeable. Les documents qui parlent de la même chose sont reliés dans un graphe, et des agents IA y répondent en citant leurs sources.",
   updatedAt: "2026-12-11",
   sections: [
