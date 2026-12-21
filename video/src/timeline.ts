@@ -15,6 +15,7 @@ export type SceneId =
 
 export type Scene = { id: SceneId; from: number; duration: number; lines: string[] };
 
+// Textes dupliqués dans lib/seo.ts (VIDEO_LINES) du site : à garder synchronisés.
 // Durées en secondes, converties en images.
 const DEFS: { id: SceneId; seconds: number; lines: string[] }[] = [
   { id: "accroche", seconds: 6, lines: ["Le savoir de votre équipe est partout."] },

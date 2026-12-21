@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { pageMetadata, softwareLd, faqLd, videoLd, jsonLd } from "@/lib/seo";
+import { pageMetadata, softwareLd, faqLd, videoLd, VIDEO_LINES, jsonLd } from "@/lib/seo";
 import { CONTEXTE, GOUVERNANCE, HOME_FAQ, V1 } from "@/content/home";
 import { HeroGraph } from "@/components/home/HeroGraph";
 import { Axo } from "@/components/home/Axo";
@@ -57,9 +57,13 @@ export default function Home() {
           <section id="apercu" className={`${s.sec} ${s.apercu}`}>
             <div className={s.shotIntro}>
               <h2 className={s.h2}>Une demande, suivie de bout en bout.</h2>
-              <p className={s.p}>La vidéo reprend une mission d&apos;ESN fictive. Les données sont des exemples.</p>
+              <p className={s.p}>Synaptic en 56 secondes. Les écrans montrent une mission d&apos;ESN fictive ; les données sont des exemples.</p>
             </div>
             <ApercuVideo />
+            <details className={s.transcript}>
+              <summary>Texte de la vidéo</summary>
+              <ul>{VIDEO_LINES.map((l) => <li key={l}>{l}</li>)}</ul>
+            </details>
           </section>
         </Band>
 

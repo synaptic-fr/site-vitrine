@@ -39,8 +39,12 @@
 .shotFrame{position:relative;z-index:1;border:1px solid var(--filet);border-radius:14px;overflow:hidden;background:#FCFBFA;box-shadow:0 40px 80px -48px rgba(29,25,23,.35),0 2px 6px rgba(29,25,23,.04);aspect-ratio:1440/900}
 .videoFrame{position:relative;z-index:1;border:1px solid var(--filet);border-radius:14px;overflow:hidden;background:#FCFBFA;box-shadow:0 40px 80px -48px rgba(29,25,23,.35),0 2px 6px rgba(29,25,23,.04);aspect-ratio:16/9}
 .video{display:block;width:100%;height:100%;object-fit:cover}
-.soundBtn{position:absolute;right:14px;bottom:14px;padding:8px 14px;border:1px solid var(--filet);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.videoBtns{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.soundBtn{padding:8px 14px;border:1px solid var(--filet);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .soundBtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.transcript{margin-top:14px;font-size:14px;color:var(--gris)}
+.transcript summary{cursor:pointer}
+.transcript ul{margin:10px 0 0;padding-left:20px;line-height:1.6}
 .shotImg{display:block;width:100%;height:auto;animation:fadeUp .3s ease}
 .shotCap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 64px;padding:26px 4px 0}
 .shotCap span:first-child{font-size:17px;font-weight:600;letter-spacing:-.01em}
