@@ -45,10 +45,9 @@ export async function subscribe(
       }),
     });
     if (r.status === 201 || r.status === 204) return { ok: true };
-    if (r.status === 400) {
-      const body = (await r.json().catch(() => ({}))) as { code?: string };
-      if (body.code === "duplicate_parameter") return { ok: true }; // ne rien révéler
-    }
+    const body = (await r.json().catch(() => ({}))) as { code?: string };
+    if (r.status === 400 && body.code === "duplicate_parameter") return { ok: true }; // ne rien révéler
+    console.error("waitlist: refus Brevo", r.status, body.code ?? "sans code"); // ni adresse ni message (il peut la contenir)
     return { ok: false, message: FAILED };
   } catch {
     return { ok: false, message: FAILED }; // jamais de log : l'adresse reste hors des journaux
