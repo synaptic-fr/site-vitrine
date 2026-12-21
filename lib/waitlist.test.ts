@@ -87,6 +87,14 @@ describe("subscribe", () => {
       message: "L'inscription n'a pas abouti. Réessayez dans un instant.",
     });
   });
+  it("refus Brevo : statut et code journalisés, jamais l'adresse", async () => {
+    const e = vi.spyOn(console, "error").mockImplementation(() => {});
+    const r = await subscribe("secret@ex.fr", env, () => res(401, { code: "unauthorized", message: "Key not found secret@ex.fr" }));
+    expect(r.ok).toBe(false);
+    expect(JSON.stringify(e.mock.calls)).toContain("401");
+    expect(JSON.stringify(e.mock.calls)).toContain("unauthorized");
+    expect(JSON.stringify(e.mock.calls)).not.toContain("secret@ex.fr");
+  });
   it("fetch qui lève : erreur, et l'adresse n'est jamais journalisée", async () => {
     const spies = (["log", "info", "warn", "error", "debug"] as const).map((m) =>
       vi.spyOn(console, m).mockImplementation(() => {}),
