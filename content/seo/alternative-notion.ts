@@ -68,7 +68,7 @@ export const alternativeNotion: SeoPage = {
     },
     {
       q: "Peut-on importer ses pages Notion dans Synaptic ?",
-      a: "Notion exporte en Markdown, et Synaptic lit des fichiers Markdown. Un import dédié n'est pas annoncé : [À CONFIRMER AVEC L'ÉQUIPE].",
+      a: "Notion exporte en Markdown, et Synaptic lit des fichiers Markdown. Il suffit d'exporter vos pages et de placer les fichiers dans le vault. La première version ne prévoit pas d'import dédié.",
     },
     {
       q: "Synaptic remplace-t-il Notion ?",

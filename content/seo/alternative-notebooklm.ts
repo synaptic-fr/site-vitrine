@@ -21,8 +21,8 @@ export const alternativeNotebooklm: SeoPage = {
             rows: [
               ["Où fonctionne-t-il", "Dans le navigateur, et en application mobile", "Application de bureau Windows et macOS"],
               ["Compte", "Compte Google personnel, ou compte professionnel ou scolaire", "Aucun compte ; votre clé API"],
-              ["Sources par carnet", "50 en offre gratuite", "Pas de limite annoncée : [À COMPLÉTER]"],
-              ["Taille d'une source", "Jusqu'à 500 000 mots, fichiers jusqu'à 200 Mo", "[À COMPLÉTER]"],
+              ["Sources par carnet", "50 en offre gratuite", "Tous les fichiers du vault, sans quota fixé par l'application"],
+              ["Taille d'une source", "Jusqu'à 500 000 mots, fichiers jusqu'à 200 Mo", "Pas de plafond fixé à ce jour"],
               ["Formats", "PDF, Word, Markdown, texte, CSV, PowerPoint, audio, images, liens web, Google Docs et plus", "PDF, Docx et Markdown"],
               ["Données", "Importées dans le service de Google", "Sur votre poste ; extraits envoyés au fournisseur choisi"],
               ["Liens entre documents", "Non précisé dans l'aide consultée", "Un graphe en 2D et en 3D"],

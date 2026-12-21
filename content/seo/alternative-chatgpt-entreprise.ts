@@ -42,7 +42,7 @@ export const alternativeChatgpt: SeoPage = {
       id: "cout",
       h2: "Le coût",
       body: [
-        "Avec Synaptic, vous payez l'IA au fournisseur, à l'usage, sans marge de notre part. Chaque réponse affiche ses tokens et son coût. Les conditions de licence de Synaptic seront envoyées aux inscrits : [À COMPLÉTER].",
+        "Avec Synaptic, vous payez l'IA au fournisseur, à l'usage, sans marge de notre part. Chaque réponse affiche ses tokens et son coût. Le prix de la licence n'est pas encore fixé : les inscrits le recevront avant l'ouverture.",
       ],
     },
   ],

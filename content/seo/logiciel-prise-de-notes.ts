@@ -49,7 +49,7 @@ export const logicielPriseDeNotes: SeoPage = {
       id: "limites",
       h2: "Ce que Synaptic n'est pas",
       body: [
-        "Synaptic est une application de bureau pour Windows et macOS, en préparation : rejoignez la liste d'attente. Dans la première version, le modèle qui rédige les réponses est celui d'un fournisseur externe, avec votre propre clé ; un modèle local est prévu plus tard. La liste des fonctions de travail à plusieurs sur un même vault est [À CONFIRMER AVEC L'ÉQUIPE].",
+        "Synaptic est une application de bureau pour Windows et macOS, en préparation : rejoignez la liste d'attente. Dans la première version, le modèle qui rédige les réponses est celui d'un fournisseur externe, avec votre propre clé ; un modèle local est prévu plus tard. Pour travailler à plusieurs, chaque note porte dans son en-tête son propriétaire, son statut et qui l'a validée.",
       ],
     },
   ],

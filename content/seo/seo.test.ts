@@ -43,5 +43,8 @@ describe("pages SEO", () => {
     expect(Number.isNaN(Date.parse(p.updatedAt))).toBe(false);
     expect(getSeoPage(slug)).toBe(p);
   });
+  it("aucun repère à compléter ne reste en ligne", () => {
+    for (const page of SEO_PAGES) expect(JSON.stringify(page), page.slug).not.toMatch(/\[À (COMPLÉTER|CONFIRMER)/);
+  });
   it("slug inconnu", () => expect(getSeoPage("ia-locale-x")).toBeUndefined());
 });
