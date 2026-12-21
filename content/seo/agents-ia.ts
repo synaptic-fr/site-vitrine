@@ -6,7 +6,7 @@ export const agentsIa: SeoPage = {
   title: "Agents IA pour l'entreprise, sur vos documents",
   description:
     "Agents IA pour l'entreprise : cinq rôles se passent le relais sur le graphe de vos documents, avec réponses sourcées, score de confiance, tokens et coût.",
-  h1: "Des agents IA qui travaillent sur vos documents",
+  h1: "Agents IA pour l'entreprise, au travail sur vos documents",
   lead: "Un agent IA est un assistant qui prend une tâche en charge, cherche l'information et passe la main quand un autre rôle est plus utile. Dans Synaptic, cinq agents travaillent sur le graphe de vos documents.",
   updatedAt: "2026-12-11",
   sections: [

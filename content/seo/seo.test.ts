@@ -7,19 +7,30 @@ const KEYWORDS: Record<string, string> = {
   "alternative-chatgpt-entreprise": "ChatGPT",
   "base-de-connaissances": "base de connaissances",
   "agents-ia": "agents IA",
+  "logiciel-prise-de-notes": "logiciel prise de notes",
+  "second-cerveau": "second cerveau",
+  "gestion-des-connaissances": "gestion des connaissances",
+  "assistant-ia-entreprise": "assistant IA",
+  "alternative-notebooklm": "NotebookLM",
+  "alternative-notion": "Notion",
+  "rag": "RAG",
+  "graphe-de-connaissances": "graphe de connaissances",
+  "charte-ia-entreprise": "charte IA",
+  "ia-rgpd": "IA RGPD",
 };
 const SUFFIX = " · Synaptic".length;
 const uniq = (xs: string[]) => new Set(xs).size === xs.length;
 
 describe("pages SEO", () => {
-  it("5 slugs uniques", () => {
-    expect(SEO_PAGES).toHaveLength(5);
+  it("15 slugs uniques", () => {
+    expect(SEO_PAGES).toHaveLength(15);
     expect(uniq(SEO_PAGES.map((p) => p.slug))).toBe(true);
     expect(SEO_PAGES.map((p) => p.slug).sort()).toEqual(Object.keys(KEYWORDS).sort());
   });
   it("titres et descriptions uniques", () => {
     expect(uniq(SEO_PAGES.map((p) => p.title))).toBe(true);
     expect(uniq(SEO_PAGES.map((p) => p.description))).toBe(true);
+    expect(uniq(SEO_PAGES.map((p) => p.h1))).toBe(true);
   });
   it.each(SEO_PAGES.map((p) => [p.slug, p] as const))("%s : bornes, h1, faq, date", (slug, p) => {
     const t = p.title.length + SUFFIX;
