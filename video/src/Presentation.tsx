@@ -3,9 +3,20 @@ import { AbsoluteFill, Sequence } from "remotion";
 import { SCENES, type SceneId } from "./timeline";
 import { C } from "./theme";
 import { Lines } from "./ui/Lines";
+import { Accroche } from "./scenes/Accroche";
+import { Bascule } from "./scenes/Bascule";
+import { PasVotreFaute } from "./scenes/PasVotreFaute";
+import { Probleme } from "./scenes/Probleme";
+import { Risque } from "./scenes/Risque";
 
 // Rempli aux tâches 4 et 5 ; sans composant, la scène retombe sur Lines.
-const SCENE_COMPONENTS: Partial<Record<SceneId, React.FC<{ lines: string[] }>>> = {};
+const SCENE_COMPONENTS: Partial<Record<SceneId, React.FC<{ lines: string[] }>>> = {
+  accroche: Accroche,
+  probleme: Probleme,
+  pasVotreFaute: PasVotreFaute,
+  risque: Risque,
+  bascule: Bascule,
+};
 
 export const Presentation = () => (
   <AbsoluteFill style={{ background: C.blanc }}>

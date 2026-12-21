@@ -8,10 +8,12 @@ export const Lines = ({
   lines,
   accent = [],
   strike = false,
+  color = C.ink,
 }: {
   lines: string[];
   accent?: number[];
   strike?: boolean;
+  color?: string;
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -43,7 +45,7 @@ export const Lines = ({
             key={i}
             style={{
               position: "relative",
-              color: accent.includes(i) ? C.terra : C.ink,
+              color: accent.includes(i) ? C.terra : color,
               opacity: p,
               transform: `translateY(${(1 - p) * 40}px)`,
             }}
