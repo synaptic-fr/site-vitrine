@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { pageMetadata, softwareLd, faqLd, jsonLd } from "@/lib/seo";
+import { pageMetadata, softwareLd, faqLd, videoLd, jsonLd } from "@/lib/seo";
 import { CONTEXTE, GOUVERNANCE, HOME_FAQ, V1 } from "@/content/home";
 import { HeroGraph } from "@/components/home/HeroGraph";
 import { Axo } from "@/components/home/Axo";
 import { WaitlistForm } from "@/components/home/WaitlistForm";
-import { AppShots } from "@/components/home/AppShots";
+import { ApercuVideo } from "@/components/home/ApercuVideo";
 import { Sectors } from "@/components/home/Sectors";
 import { EXPERTISE_SVG } from "@/components/home/expertise-svg";
 import s from "@/components/home/home.module.css";
@@ -55,14 +55,11 @@ export default function Home() {
       <main>
         <Band bg="#FFFFFF" tick="#CC7C5E">
           <section id="apercu" className={`${s.sec} ${s.apercu}`}>
-            <AppShots
-              intro={
-                <div className={s.shotIntro}>
-                  <h2 className={s.h2}>Une demande, suivie de bout en bout.</h2>
-                  <p className={s.p}>Trois moments d&apos;une mission d&apos;ESN fictive, tels que les montre la maquette actuelle. Les données sont des exemples.</p>
-                </div>
-              }
-            />
+            <div className={s.shotIntro}>
+              <h2 className={s.h2}>Une demande, suivie de bout en bout.</h2>
+              <p className={s.p}>La vidéo reprend une mission d&apos;ESN fictive. Les données sont des exemples.</p>
+            </div>
+            <ApercuVideo />
           </section>
         </Band>
 
@@ -154,6 +151,7 @@ export default function Home() {
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(softwareLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(HOME_FAQ)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(videoLd()) }} />
     </>
   );
 }

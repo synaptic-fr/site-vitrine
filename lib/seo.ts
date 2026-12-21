@@ -66,6 +66,29 @@ export const softwareLd = () => ({
     "Application de bureau qui relie les documents de vos équipes en graphe de connaissances et y fait travailler une équipe d'agents IA, fichiers gardés sur vos postes.",
 });
 
+export const videoLd = () => ({
+  ...ctx,
+  "@type": "VideoObject",
+  name: "Synaptic en 56 secondes",
+  description: [
+    "Le savoir de votre équipe est partout.",
+    "Sauf là où vous le cherchez.",
+    "Le drive. Le wiki. La mémoire de Paul.",
+    "Et l'IA en ligne ? Vous ne savez pas ce qui part.",
+    "C'est pour ça que nous construisons Synaptic.",
+    "Vos documents forment un graphe. Sur vos postes.",
+    "Des agents IA y travaillent. Chaque réponse montre ses sources.",
+    "Votre vault reste sur vos postes. Votre clé dans le trousseau. Le coût affiché à chaque réponse.",
+    "Une question sur l'application ? Axo vous guide.",
+    "Rejoignez la liste d'attente.",
+  ].join(" "),
+  duration: "PT56S",
+  uploadDate: "2026-12-21",
+  inLanguage: "fr-FR",
+  contentUrl: siteUrl() + "/video/synaptic-presentation.mp4",
+  thumbnailUrl: siteUrl() + "/video/synaptic-presentation-poster.jpg",
+});
+
 export const faqLd = (faq: Faq[]) => ({
   ...ctx,
   "@type": "FAQPage",
