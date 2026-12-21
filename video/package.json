@@ -5,7 +5,7 @@
   "scripts": {
     "studio": "remotion studio",
     "test": "vitest run",
-    "render": "remotion render SynapticPresentation ../public/video/synaptic-presentation.mp4 --codec=h264",
+    "render": "remotion render SynapticPresentation ../public/video/synaptic-presentation.mp4 --codec=h264 --crf=26",
     "poster": "remotion still SynapticPresentation ../public/video/synaptic-presentation-poster.jpg --frame=900"
   },
   "dependencies": {

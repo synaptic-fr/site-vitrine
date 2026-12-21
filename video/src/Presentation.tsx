@@ -1,5 +1,5 @@
 import type React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from "remotion";
 import { SCENES, type SceneId } from "./timeline";
 import { C } from "./theme";
 import { Lines } from "./ui/Lines";
@@ -28,6 +28,14 @@ const SCENE_COMPONENTS: Partial<Record<SceneId, React.FC<{ lines: string[] }>>> 
   cta: Cta,
 };
 
+const DURATION = 56 * 30;
+const FADE = 30;
+const volume = (f: number) =>
+  interpolate(f, [0, FADE, DURATION - FADE, DURATION], [0, 0.6, 0.6, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
 export const Presentation = () => (
   <AbsoluteFill style={{ background: C.blanc }}>
     {SCENES.map((sc) => {
@@ -38,5 +46,6 @@ export const Presentation = () => (
         </Sequence>
       );
     })}
+    <Audio src={staticFile("musique.mp3")} endAt={DURATION} volume={volume} />
   </AbsoluteFill>
 );

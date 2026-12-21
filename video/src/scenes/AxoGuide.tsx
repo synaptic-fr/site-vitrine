@@ -2,7 +2,7 @@ import { Img, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } fr
 import { Exit } from "../ui/Exit";
 import { Lines } from "../ui/Lines";
 
-const SIZE = 380;
+const SIZE = 300; // taille native du PNG, sans agrandissement
 
 // Axo reste une seule image, déformée en bloc (échelle et inclinaison) : jamais découpée.
 export const AxoGuide = ({ lines }: { lines: string[] }) => {
@@ -19,7 +19,7 @@ export const AxoGuide = ({ lines }: { lines: string[] }) => {
         style={{
           position: "absolute",
           left: (1920 - SIZE) / 2,
-          top: 90,
+          top: 190,
           width: SIZE,
           height: (SIZE * 281) / 300,
           opacity: Math.min(1, enter * 1.5),
@@ -27,7 +27,11 @@ export const AxoGuide = ({ lines }: { lines: string[] }) => {
           transformOrigin: "50% 100%",
         }}
       >
-        <Img src={staticFile("axo-salue.png")} style={{ width: "100%", height: "100%" }} />
+        <Img src={staticFile("axo-salue.png")} style={{
+            width: "100%",
+            height: "100%",
+            maskImage: "linear-gradient(to bottom, #000 88%, transparent)",
+          }} />
       </div>
       <Sequence from={14} layout="none">
         <div style={{ position: "absolute", left: 0, right: 0, top: 520, height: 420 }}>
