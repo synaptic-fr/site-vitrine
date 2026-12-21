@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { siteUrl } from "./site";
-import { faqLd, jsonLd, pageMetadata } from "./seo";
+import { faqLd, jsonLd, pageMetadata, videoLd } from "./seo";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -57,5 +57,13 @@ describe("JSON-LD", () => {
   it("faqLd écarte les placeholders [À …", () => {
     const l = faqLd([{ q: "a", a: "b" }, { q: "c", a: "[À COMPLÉTER]" }]) as Record<string, unknown>;
     expect(l.mainEntity as unknown[]).toHaveLength(1);
+  });
+  it("videoLd", () => {
+    const v = videoLd() as Record<string, string>;
+    expect(v["@type"]).toBe("VideoObject");
+    expect(v.duration).toBe("PT56S");
+    expect(v.contentUrl).toMatch(/\/video\/synaptic-presentation\.mp4$/);
+    expect(v.thumbnailUrl).toMatch(/\/video\/synaptic-presentation-poster\.jpg$/);
+    expect(v.uploadDate).toBe("2026-12-21");
   });
 });

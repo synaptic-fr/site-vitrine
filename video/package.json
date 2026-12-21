@@ -1,0 +1,23 @@
+{
+  "name": "synaptic-video",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "test": "vitest run",
+    "render": "remotion render SynapticPresentation ../public/video/synaptic-presentation.mp4 --codec=h264 --crf=26",
+    "poster": "remotion still SynapticPresentation ../public/video/synaptic-presentation-poster.jpg --frame=900"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
