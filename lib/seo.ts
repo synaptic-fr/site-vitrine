@@ -66,14 +66,17 @@ export const softwareLd = () => ({
     "Application de bureau qui relie les documents de vos équipes en graphe de connaissances et y fait travailler une équipe d'agents IA, fichiers gardés sur vos postes.",
 });
 
+// Les liens et le gras de Inline n'ont pas leur place dans les données structurées.
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replaceAll("**", "");
+
 export const faqLd = (faq: Faq[]) => ({
   ...ctx,
   "@type": "FAQPage",
   // Les réponses encore en « [À … » ne partent pas dans les données structurées.
   mainEntity: faq.filter(({ q, a }) => !q.includes("[À ") && !a.includes("[À ")).map(({ q, a }) => ({
     "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
+    name: plain(q),
+    acceptedAnswer: { "@type": "Answer", text: plain(a) },
   })),
 });
 
@@ -86,6 +89,27 @@ export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
     name: it.name,
     item: siteUrl() + it.path,
   })),
+});
+
+export const articleLd = (p: {
+  h1: string;
+  description: string;
+  path: string;
+  publishedAt: string;
+  updatedAt: string;
+}) => ({
+  ...ctx,
+  "@type": "BlogPosting",
+  headline: p.h1,
+  description: p.description,
+  url: siteUrl() + p.path,
+  mainEntityOfPage: siteUrl() + p.path,
+  image: `${siteUrl()}/opengraph-image`,
+  inLanguage: "fr-FR",
+  datePublished: p.publishedAt,
+  dateModified: p.updatedAt,
+  author: { "@type": "Organization", name: SITE.name, url: siteUrl() },
+  publisher: { "@type": "Organization", name: SITE.name, url: siteUrl() },
 });
 
 export const webPageLd = (p: {

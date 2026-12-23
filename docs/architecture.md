@@ -3,7 +3,8 @@
 | Route | Rôle |
 |---|---|
 | `/` | accueil |
-| `/[slug]` (`app/(seo)/[slug]`) | 5 pages SEO issues de `content/seo/*.ts` (`dynamicParams = false`, 404 sinon) |
+| `/[slug]` (`app/(seo)/[slug]`) | 15 pages SEO issues de `content/seo/*.ts` (`dynamicParams = false`, 404 sinon) |
+| `/blog`, `/blog/[slug]` | articles de `content/blog/*.ts`, visibles à partir de `publishedAt` (6 h UTC) ; 404 avant |
 | `/mentions-legales` | mentions légales et confidentialité |
 | `/merci` | confirmation d'inscription (dynamique, `noindex`) |
 | 404 | `app/not-found.tsx` |

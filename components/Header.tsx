@@ -7,6 +7,7 @@ const NAV = [
   ["/#questions", "Vos questions"],
   ["/#gouvernance", "Gouvernance"],
   ["/#secteurs", "Par secteur"],
+  ["/blog", "Blog"],
 ] as const;
 
 // Barre collante : le hero remonte dessous via margin-top:-73px.

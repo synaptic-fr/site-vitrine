@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SEO_PAGES, getSeoPage } from "./index";
+import { SEO_GROUPS, SEO_PAGES, getSeoPage } from "./index";
 
 const KEYWORDS: Record<string, string> = {
   "ia-locale": "IA locale",
@@ -45,6 +45,9 @@ describe("pages SEO", () => {
   });
   it("aucun repère à compléter ne reste en ligne", () => {
     for (const page of SEO_PAGES) expect(JSON.stringify(page), page.slug).not.toMatch(/\[À (COMPLÉTER|CONFIRMER)/);
+  });
+  it("chaque page est une fois dans le plan du footer", () => {
+    expect(SEO_GROUPS.flatMap((g) => g.pages.map((p) => p.slug)).sort()).toEqual(SEO_PAGES.map((p) => p.slug).sort());
   });
   it("slug inconnu", () => expect(getSeoPage("ia-locale-x")).toBeUndefined());
 });

@@ -19,4 +19,10 @@ export type { SeoPage } from "./types";
 export const SEO_PAGES: SeoPage[] = [iaLocale, iaSouveraine, alternativeChatgpt, baseDeConnaissances, agentsIa,
   logicielPriseDeNotes, secondCerveau, gestionDesConnaissances, assistantIaEntreprise, alternativeNotebooklm, alternativeNotion, rag, grapheDeConnaissances, charteIaEntreprise, iaRgpd,
 ];
+// Plan du site, affiché dans le footer.
+export const SEO_GROUPS: { title: string; pages: SeoPage[] }[] = [
+  { title: "Solutions", pages: [iaLocale, iaSouveraine, baseDeConnaissances, agentsIa, assistantIaEntreprise, gestionDesConnaissances, logicielPriseDeNotes] },
+  { title: "Comparatifs", pages: [alternativeChatgpt, alternativeNotebooklm, alternativeNotion] },
+  { title: "Guides", pages: [rag, grapheDeConnaissances, secondCerveau, charteIaEntreprise, iaRgpd] },
+];
 export const getSeoPage = (slug: string) => SEO_PAGES.find((p) => p.slug === slug);

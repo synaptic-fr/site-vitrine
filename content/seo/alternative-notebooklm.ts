@@ -7,8 +7,8 @@ export const alternativeNotebooklm: SeoPage = {
   description:
     "Alternative à NotebookLM : Synaptic garde vos documents sur votre poste, sans compte Google, et cite ses sources. Comparatif factuel des deux approches.",
   h1: "Une alternative à NotebookLM, sur votre poste",
-  lead: "NotebookLM est l'outil de Google qui répond à partir des sources que vous lui donnez, dans le navigateur. Synaptic suit la même idée en application de bureau : vos documents restent sur votre poste, sans compte Google, et les réponses citent leurs sources.",
-  updatedAt: "2026-12-21",
+  lead: "NotebookLM, renommé Gemini Notebook en juillet 2026, est l'outil de Google qui répond à partir des sources que vous lui donnez, dans le navigateur. Synaptic suit la même idée en application de bureau : vos documents restent sur votre poste, sans compte Google, et les réponses citent leurs sources.",
+  updatedAt: "2026-12-23",
   sections: [
     {
       id: "comparatif",
