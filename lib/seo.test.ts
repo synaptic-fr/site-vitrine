@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { siteUrl } from "./site";
-import { faqLd, jsonLd, pageMetadata } from "./seo";
+import { articleLd, faqLd, jsonLd, pageMetadata } from "./seo";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -53,6 +53,14 @@ describe("JSON-LD", () => {
     const l = faqLd([{ q: "a", a: "b" }, { q: "c", a: "d" }]) as Record<string, unknown>;
     expect(l["@type"]).toBe("FAQPage");
     expect((l.mainEntity as unknown[]).length).toBe(2);
+  });
+  it("faqLd retire les liens et le gras", () => {
+    const l = faqLd([{ q: "a", a: "Voir **le** [guide](/rag)." }]) as { mainEntity: { acceptedAnswer: { text: string } }[] };
+    expect(l.mainEntity[0].acceptedAnswer.text).toBe("Voir le guide.");
+  });
+  it("articleLd", () => {
+    const l = articleLd({ h1: "H", description: "D", path: "/blog/x", publishedAt: "2026-12-24", updatedAt: "2026-12-25" });
+    expect(l).toMatchObject({ "@type": "BlogPosting", headline: "H", datePublished: "2026-12-24", dateModified: "2026-12-25", url: siteUrl() + "/blog/x" });
   });
   it("faqLd écarte les placeholders [À …", () => {
     const l = faqLd([{ q: "a", a: "b" }, { q: "c", a: "[À COMPLÉTER]" }]) as Record<string, unknown>;

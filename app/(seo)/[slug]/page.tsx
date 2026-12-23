@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SEO_PAGES, getSeoPage } from "@/content/seo";
 import { breadcrumbLd, faqLd, jsonLd, pageMetadata, webPageLd } from "@/lib/seo";
+import { dateFr } from "@/lib/date";
 import { Blocks } from "@/components/seo/Blocks";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { CtaBand } from "@/components/seo/CtaBand";
@@ -21,8 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: p.title, description: p.description, path: `/${p.slug}` });
 }
 
-const fr = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
-
 export default async function SeoPage({ params }: Props) {
   const p = getSeoPage((await params).slug);
   if (!p) notFound();
@@ -39,7 +38,7 @@ export default async function SeoPage({ params }: Props) {
         <Breadcrumb label={p.label} />
         <h1 className={s.h1}>{p.h1}</h1>
         <p className={s.lead}>{p.lead}</p>
-        <p className={s.date}>Mis à jour le <time dateTime={p.updatedAt}>{fr.format(new Date(p.updatedAt))}</time></p>
+        <p className={s.date}>Mis à jour le <time dateTime={p.updatedAt}>{dateFr(p.updatedAt)}</time></p>
         <div className={s.lay}>
           <Toc items={toc} />
           <div>

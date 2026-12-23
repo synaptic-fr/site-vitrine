@@ -12,6 +12,9 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-jetbrains" });
 const fell = IM_Fell_English({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-fell" });
 
+// Le footer liste les derniers articles parus : toutes les pages se régénèrent au plus toutes les heures.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {

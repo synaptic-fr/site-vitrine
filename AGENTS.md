@@ -21,6 +21,12 @@
 - Aucune ligne `Co-Authored-By: Claude`, aucun « Generated with Claude Code » (la CI refuse).
 - Placeholders `[À COMPLÉTER]` et `[À CONFIRMER AVEC L'ÉQUIPE]` conservés tels quels.
 
+## Blog
+
+- Un article : un fichier `content/blog/<slug>.ts` (type `Article`) ajouté à `ARTICLES` dans `content/blog/index.ts`. Bornes et liens testés dans `content/blog/blog.test.ts`.
+- `publishedAt` programme la parution, sans redéploiement (`revalidate = 3600`). Relire les articles à venir : prévisualisation Vercel, ou `VERCEL_ENV=preview pnpm dev`.
+- Un article ne renvoie que vers une page SEO ou un article déjà paru. Faits sur un produit tiers : vérifiés, et listés dans `sources`.
+
 ## Contenu SEO
 
 `content/seo/*.ts` (pages) et `lib/seo.ts` (métadonnées, JSON-LD). Les bornes sont testées dans `content/seo/seo.test.ts` : titre 30 à 60 caractères (suffixe compris), description 120 à 160.
