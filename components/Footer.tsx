@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publishedArticles } from "@/content/blog";
 import { SEO_GROUPS } from "@/content/seo";
+import { SITE } from "@/lib/site";
 import { Logo } from "./Logo";
 import { FooterGraph } from "./FooterGraph";
 import s from "./Footer.module.css";
@@ -42,6 +43,7 @@ export function Footer() {
         </nav>
         <div className={s.legal}>
           <span>© 2026 Synaptic</span>
+          <a className="fl" href={SITE.linkedin}>LinkedIn</a>
           <Link className="fl" href="/mentions-legales">Mentions légales</Link>
         </div>
       </div>

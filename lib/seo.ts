@@ -45,6 +45,8 @@ export const organizationLd = () => ({
   "@type": "Organization",
   name: SITE.name,
   url: siteUrl(),
+  logo: `${siteUrl()}/apple-icon.png`,
+  sameAs: [SITE.linkedin],
 });
 
 export const websiteLd = () => ({
