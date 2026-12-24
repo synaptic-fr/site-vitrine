@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { siteUrl } from "./site";
-import { articleLd, faqLd, jsonLd, pageMetadata } from "./seo";
+import { articleLd, faqLd, jsonLd, organizationLd, pageMetadata } from "./seo";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -57,6 +57,12 @@ describe("JSON-LD", () => {
   it("faqLd retire les liens et le gras", () => {
     const l = faqLd([{ q: "a", a: "Voir **le** [guide](/rag)." }]) as { mainEntity: { acceptedAnswer: { text: string } }[] };
     expect(l.mainEntity[0].acceptedAnswer.text).toBe("Voir le guide.");
+  });
+  it("organizationLd relie le logo et la page LinkedIn", () => {
+    expect(organizationLd()).toMatchObject({
+      logo: siteUrl() + "/apple-icon.png",
+      sameAs: ["https://www.linkedin.com/company/synaptic-fr/"],
+    });
   });
   it("articleLd", () => {
     const l = articleLd({ h1: "H", description: "D", path: "/blog/x", publishedAt: "2026-12-24", updatedAt: "2026-12-25" });

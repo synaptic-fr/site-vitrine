@@ -1,4 +1,4 @@
-export const SITE = { name: "Synaptic", locale: "fr_FR" } as const;
+export const SITE = { name: "Synaptic", locale: "fr_FR", linkedin: "https://www.linkedin.com/company/synaptic-fr/" } as const;
 
 // Ne plante jamais au build : repli sur VERCEL_URL puis localhost.
 export function siteUrl(): string {
