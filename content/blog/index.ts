@@ -37,6 +37,20 @@ import { rechercheSharepoint } from "./recherche-sharepoint";
 import { plateformeAgentIa } from "./plateforme-agent-ia";
 import { gedOuBaseDeConnaissances } from "./ged-ou-base-de-connaissances";
 import { wikiDEntreprise } from "./wiki-d-entreprise";
+import { graphrag } from "./graphrag";
+import { iaCabinetDeConseil } from "./ia-cabinet-de-conseil";
+import { aiActPme } from "./ai-act-pme";
+import { serveurMcp } from "./serveur-mcp";
+import { retourDExperienceProjet } from "./retour-d-experience-projet";
+import { chunking } from "./chunking";
+import { methodePara } from "./methode-para";
+import { conventionDeNommage } from "./convention-de-nommage";
+import { formationIaObligatoire } from "./formation-ia-obligatoire";
+import { obsidianEnEquipe } from "./obsidian-en-equipe";
+import { prixDesTokens } from "./prix-des-tokens";
+import { dustAi } from "./dust-ai";
+import { rechercheSemantique } from "./recherche-semantique";
+import { exporterNotionEnMarkdown } from "./exporter-notion-en-markdown";
 import type { Article } from "./types";
 
 export type { Article } from "./types";
@@ -50,6 +64,9 @@ export const ARTICLES: Article[] = JSON.parse(JSON.stringify([
   compteRenduDeReunionIa, obsidianGraph, transfertDeConnaissances, shadowAi, hallucinationIa,
   agenticRag, iaAppelDOffres, byok, convertirPdfEnMarkdown, meilleurAssistantIa,
   rechercheSharepoint, plateformeAgentIa, gedOuBaseDeConnaissances, wikiDEntreprise,
+  graphrag, iaCabinetDeConseil, aiActPme, serveurMcp, retourDExperienceProjet,
+  chunking, methodePara, conventionDeNommage, formationIaObligatoire, obsidianEnEquipe,
+  prixDesTokens, dustAi, rechercheSemantique, exporterNotionEnMarkdown,
 ]).replace(/ (?=[:;?!»])/g, "\u00a0").replace(/« /g, "«\u00a0"));
 
 // Les pages sont régénérées au plus toutes les heures : l'article apparaît sans redéploiement.
