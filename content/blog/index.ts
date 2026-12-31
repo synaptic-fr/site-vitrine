@@ -51,6 +51,20 @@ import { prixDesTokens } from "./prix-des-tokens";
 import { dustAi } from "./dust-ai";
 import { rechercheSemantique } from "./recherche-semantique";
 import { exporterNotionEnMarkdown } from "./exporter-notion-en-markdown";
+import { iaEsn } from "./ia-esn";
+import { agentSharepoint } from "./agent-sharepoint";
+import { alternativeConfluence } from "./alternative-confluence";
+import { contratSousTraitanceRgpd } from "./contrat-sous-traitance-rgpd";
+import { quantificationLlm } from "./quantification-llm";
+import { releveDeDecisions } from "./releve-de-decisions";
+import { zettelkasten } from "./zettelkasten";
+import { baseDeDonneesVectorielle } from "./base-de-donnees-vectorielle";
+import { memoireTechnique } from "./memoire-technique";
+import { anonymiserUnDocument } from "./anonymiser-un-document";
+import { anythingllm } from "./anythingllm";
+import { systemeMultiAgents } from "./systeme-multi-agents";
+import { ocrPdfScanne } from "./ocr-pdf-scanne";
+import { notebooklmEnterprise } from "./notebooklm-enterprise";
 import type { Article } from "./types";
 
 export type { Article } from "./types";
@@ -67,6 +81,9 @@ export const ARTICLES: Article[] = JSON.parse(JSON.stringify([
   graphrag, iaCabinetDeConseil, aiActPme, serveurMcp, retourDExperienceProjet,
   chunking, methodePara, conventionDeNommage, formationIaObligatoire, obsidianEnEquipe,
   prixDesTokens, dustAi, rechercheSemantique, exporterNotionEnMarkdown,
+  iaEsn, agentSharepoint, alternativeConfluence, contratSousTraitanceRgpd, quantificationLlm,
+  releveDeDecisions, zettelkasten, baseDeDonneesVectorielle, memoireTechnique, anonymiserUnDocument,
+  anythingllm, systemeMultiAgents, ocrPdfScanne, notebooklmEnterprise,
 ]).replace(/ (?=[:;?!»])/g, "\u00a0").replace(/« /g, "«\u00a0"));
 
 // Les pages sont régénérées au plus toutes les heures : l'article apparaît sans redéploiement.
