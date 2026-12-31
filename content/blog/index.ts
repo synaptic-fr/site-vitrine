@@ -23,6 +23,20 @@ import { iaHorsLigne } from "./ia-hors-ligne";
 import { embedding } from "./embedding";
 import { chatgptDonneesConfidentielles } from "./chatgpt-donnees-confidentielles";
 import { ragLocal } from "./rag-local";
+import { compteRenduDeReunionIa } from "./compte-rendu-de-reunion-ia";
+import { obsidianGraph } from "./obsidian-graph";
+import { transfertDeConnaissances } from "./transfert-de-connaissances";
+import { shadowAi } from "./shadow-ai";
+import { hallucinationIa } from "./hallucination-ia";
+import { agenticRag } from "./agentic-rag";
+import { iaAppelDOffres } from "./ia-appel-d-offres";
+import { byok } from "./byok";
+import { convertirPdfEnMarkdown } from "./convertir-pdf-en-markdown";
+import { meilleurAssistantIa } from "./meilleur-assistant-ia";
+import { rechercheSharepoint } from "./recherche-sharepoint";
+import { plateformeAgentIa } from "./plateforme-agent-ia";
+import { gedOuBaseDeConnaissances } from "./ged-ou-base-de-connaissances";
+import { wikiDEntreprise } from "./wiki-d-entreprise";
 import type { Article } from "./types";
 
 export type { Article } from "./types";
@@ -33,6 +47,9 @@ export const ARTICLES: Article[] = JSON.parse(JSON.stringify([
   logicielBaseDeConnaissances, iaQuiCiteSesSources, agentIaLocal, planDeClassement, obsidianAi,
   alternativeNotionOpenSource, chatgptEntreprisePrix, capitalisationDesConnaissances, iaSouveraineFrance,
   dureeDeConservationDesDocuments, iaHorsLigne, embedding, chatgptDonneesConfidentielles, ragLocal,
+  compteRenduDeReunionIa, obsidianGraph, transfertDeConnaissances, shadowAi, hallucinationIa,
+  agenticRag, iaAppelDOffres, byok, convertirPdfEnMarkdown, meilleurAssistantIa,
+  rechercheSharepoint, plateformeAgentIa, gedOuBaseDeConnaissances, wikiDEntreprise,
 ]).replace(/ (?=[:;?!»])/g, "\u00a0").replace(/« /g, "«\u00a0"));
 
 // Les pages sont régénérées au plus toutes les heures : l'article apparaît sans redéploiement.
